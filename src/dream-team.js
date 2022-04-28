@@ -13,9 +13,13 @@ const { NotImplementedError } = require('../extensions/index.js');
  * createDreamTeam(['Olivia', 1111, 'Lily', 'Oscar', true, null]) => 'LOO'
  *
  */
-function createDreamTeam(/* members */) {
-  throw new NotImplementedError('Not implemented');
-  // remove line with error and write your code here
+function createDreamTeam(members) {
+  if (!Array.isArray(members)) return false
+  let arr = members.filter(value => typeof value == 'string')
+  if (!arr.length) return false
+  return arr.map(value => value.trim()[0].toUpperCase() )
+      .sort()
+      .join('')
 }
 
 module.exports = {
