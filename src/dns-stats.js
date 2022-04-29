@@ -22,9 +22,14 @@ const { NotImplementedError } = require('../extensions/index.js');
  * }
  *
  */
-function getDNSStats(/* domains */) {
-  throw new NotImplementedError('Not implemented');
-  // remove line with error and write your code here
+function getDNSStats(domains) {
+  const res = {};
+  domains.forEach((value) => value.split('.').reverse().forEach((el, i, arr) => {
+    let prop = '';
+    for (let j = 0; j <= i; j++) { prop += `.${arr[j]}`; }
+    res[prop] = res[prop] ? res[prop] + 1 : 1;
+  }));
+  return res;
 }
 
 module.exports = {
