@@ -10,9 +10,20 @@ const { NotImplementedError } = require('../extensions/index.js');
  * For aabbbc should return 2a3bc
  *
  */
-function encodeLine(/* str */) {
-  throw new NotImplementedError('Not implemented');
-  // remove line with error and write your code here
+function encodeLine(str) {
+  if (!str) return '';
+  let i = 1;
+  // eslint-disable-next-line no-unused-vars
+  let res = '';
+  [...str].reduce((tmp, v) => {
+    if (tmp === v) i += 1;
+    else {
+      res += `${i !== 1 ? i : ''}${tmp}`;
+      i = 1;
+    }
+    return v;
+  });
+  return `${res}${(i !== 1 ? i : '')}${str[str.length - 1]}`;
 }
 
 module.exports = {
