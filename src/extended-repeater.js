@@ -15,9 +15,17 @@ const { NotImplementedError } = require('../extensions/index.js');
  * => 'STRINGPLUS00PLUS00PLUS**STRINGPLUS00PLUS00PLUS**STRINGPLUS00PLUS00PLUS'
  *
  */
-function repeater(/* str, options */) {
-  throw new NotImplementedError('Not implemented');
-  // remove line with error and write your code here
+ function repeater(str, options) {
+  let repeatTimes = Number(options.repeatTimes) || 1
+  let separator = options.separator || '+'
+  let addition = options.addition !== undefined? String(options.addition) : ''
+  let additionRepeatTimes = addition ? options.additionRepeatTimes || 1 : 0
+  let additionSeparator = options.additionSeparator || '|'
+  return Array(repeatTimes)
+        .fill(String(str).concat(Array(additionRepeatTimes)
+                         .fill(addition)
+                         .join(additionSeparator)))
+        .join(separator)
 }
 
 module.exports = {
