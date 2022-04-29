@@ -16,9 +16,11 @@ const { NotImplementedError } = require('../extensions/index.js');
  *
  * The result should be 9
  */
-function getMatrixElementsSum(/* matrix */) {
-  throw new NotImplementedError('Not implemented');
-  // remove line with error and write your code here
+function getMatrixElementsSum(matrix) {
+  const find = function (sum, v, i, array) {
+    return array[i - matrix[0].length] === 0 ? sum : sum + v;
+  };
+  return matrix.flat().reduce(find);
 }
 
 module.exports = {
