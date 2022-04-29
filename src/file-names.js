@@ -15,9 +15,15 @@ const { NotImplementedError } = require('../extensions/index.js');
  * the output should be ["file", "file(1)", "image", "file(1)(1)", "file(2)"]
  *
  */
-function renameFiles(/* names */) {
-  throw new NotImplementedError('Not implemented');
-  // remove line with error and write your code here
+function renameFiles(name) {
+  name.forEach((name, i, arr) => {
+    let k = 1;
+    arr.forEach((val, j) => {
+      if (name === val && i !== j) arr[j] += `(${k++})`;
+    });
+  });
+  return name;
+
 }
 
 module.exports = {
